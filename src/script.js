@@ -27,7 +27,7 @@ const projectLinks = (links = {}) => {
 const projectCard = (project) => `
   <article class="project-card">
     <div class="project-copy">
-      <h3><a href="#/projects/${project.slug}">${escapeHtml(project.title)}</a></h3>
+      <h3><a href="#/projects/${escapeHtml(project.slug)}">${escapeHtml(project.title)}</a></h3>
       <p>${escapeHtml(project.summary)}</p>
       <ul class="tag-list" aria-label="Technologies">
         ${project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}
@@ -109,7 +109,6 @@ const notFoundPage = () => `
 const projects = [
   {
     slug: 'jenga',
-    number: '01',
     title: 'Jenga',
     summary: 'Open-source project management and issue tracking with an integrated AI assistant.',
     description: [
@@ -117,14 +116,12 @@ const projects = [
       'The repository contains the Java backend and TypeScript frontend.',
     ],
     tags: ['Java', 'TypeScript'],
-    color: 'blue',
     links: {
       github: 'https://github.com/Jenga-PMS/Jenga',
     },
   },
   {
     slug: 'routine-impulse',
-    number: '02',
     title: 'Routine Impulse',
     summary: 'A habit and task tracking app for building routines through simple daily actions.',
     description: [
@@ -132,14 +129,12 @@ const projects = [
       'It uses a Quarkus backend and React frontend, with Docker configuration for running the complete application.',
     ],
     tags: ['Java', 'Quarkus', 'React', 'Docker'],
-    color: 'violet',
     links: {
       github: 'https://github.com/khde/routine-impulse',
     },
   },
   {
     slug: 'sensory-guard',
-    number: '03',
     title: 'Sensory Guard',
     summary: 'An offline desktop app that detects and censors sensitive screen content in real time.',
     description: [
@@ -147,7 +142,6 @@ const projects = [
       'The C++ desktop application uses Qt, OpenCV, and ONNX Runtime, with CPU inference and DirectML support on Windows.',
     ],
     tags: ['C++', 'Qt', 'OpenCV', 'ONNX Runtime'],
-    color: 'green',
     links: {
       github: 'https://github.com/khde/sensory-guard',
       download: 'https://github.com/khde/sensory-guard/releases/latest',
