@@ -101,8 +101,8 @@ const notFoundPage = () => `
   <main id="content" class="container page-main not-found">
     <p class="eyebrow">404</p>
     <h1>Page not found.</h1>
-    <p>The requested page does not exist.</p>
-    <a class="button" href="#/">Projects</a>
+    <p class="detail-summary">The requested page does not exist.</p>
+    <a class="button" href="#/">Start</a>
   </main>
 `
 
