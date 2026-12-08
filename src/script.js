@@ -200,6 +200,22 @@ const projects = [
     },
   },
   {
+    slug: 'mbracer',
+    title: 'MBRacer',
+    summary: 'A playable x86 boot-sector racing game contained in just 477 bytes, written entirely in assembly.',
+    description: 'MBRacer is an improved iteration of MBRace: a minimalist racing game that runs directly from a boot sector without an operating system. Written for NASM, it uses BIOS interrupts for input and drawing while fitting the entire game into 477 bytes.',
+    highlights: [
+      'Playable game that boots without an operating system',
+      'Entire implementation constrained to 477 bytes',
+      'Direct BIOS interrupt programming and VGA output',
+      'Reproducible NASM build and QEMU workflow',
+    ],
+    tags: ['x86 Assembly', 'NASM', 'BIOS', 'QEMU'],
+    links: {
+      github: 'https://github.com/khde/MBRacer',
+    },
+  },
+  {
     slug: 'jenga',
     title: 'Jenga',
      summary: 'Open-source project management and issue tracking with an integrated AI assistant.',
