@@ -69,20 +69,6 @@ const projectLinks = (links = {}) => {
     .join('')}</div>`
 }
 
-const projectPreview = (project) => {
-  if (project.image) {
-    return `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy">`
-  }
-
-  return `
-    <div class="preview-placeholder" aria-hidden="true">
-      <span class="preview-orbit preview-orbit--one"></span>
-      <span class="preview-orbit preview-orbit--two"></span>
-      <span class="preview-panel preview-panel--back"></span>
-      <span class="preview-panel preview-panel--front"><i></i><i></i><i></i></span>
-    </div>`
-}
-
 const projectCard = (project) => `
   <article class="project-card">
      <div class="project-copy">
@@ -191,9 +177,6 @@ const projects = [
       'Qt interface with adjustable detection controls',
     ],
     tags: ['C++', 'Qt', 'OpenCV', 'ONNX Runtime'],
-    theme: 'green',
-    image: null,
-    imageAlt: 'Sensory Guard application interface',
     links: {
       github: 'https://github.com/khde/sensory-guard',
       download: 'https://github.com/khde/sensory-guard/releases/latest',
@@ -211,9 +194,6 @@ const projects = [
       'Containerized setup with Docker Compose',
     ],
     tags: ['Java', 'Quarkus', 'React', 'Docker'],
-    theme: 'violet',
-    image: null,
-    imageAlt: 'Routine Impulse routines dashboard',
     links: {
       live: 'https://routine-impulse.khdevl.de',
       github: 'https://github.com/khde/routine-impulse',
@@ -231,9 +211,6 @@ const projects = [
       'Open-source, multi-contributor architecture',
     ],
     tags: ['Java', 'TypeScript', 'Docker'],
-    theme: 'blue',
-    image: null,
-    imageAlt: 'Jenga project management interface',
     links: {
       github: 'https://github.com/Jenga-PMS/Jenga',
     },
@@ -245,21 +222,16 @@ function render() {
 
   if (route === '/' || route === '') {
     app.innerHTML = homePage()
-    document.title = 'khde'
   } else if (route === '/projects') {
     app.innerHTML = projectsPage()
-    document.title = 'Projects — khde'
   } else if (route === '/about') {
     app.innerHTML = aboutPage()
-    document.title = 'About — khde'
   } else if (route.startsWith('/projects/')) {
     const slug = route.split('/')[2]
     const project = projects.find((item) => item.slug === slug)
     app.innerHTML = project ? detailPage(project) : notFoundPage()
-    document.title = project ? `${project.title} — khde` : 'Page not found — khde'
   } else {
     app.innerHTML = notFoundPage()
-    document.title = 'Page not found — khde'
   }
 
   applyTheme(document.documentElement.dataset.theme || getStoredTheme() || 'dark')
