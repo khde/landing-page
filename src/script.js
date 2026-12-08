@@ -8,10 +8,55 @@ const escapeHtml = (value) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#039;')
 
+const moonIcon = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/>
+  </svg>`
+
+const sunIcon = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="3.5"/>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+  </svg>`
+
+const getStoredTheme = () => {
+  try {
+    return localStorage.getItem('theme')
+  } catch {
+    return null
+  }
+}
+
+const applyTheme = (theme) => {
+  const nextTheme = theme === 'light' ? 'light' : 'dark'
+  document.documentElement.dataset.theme = nextTheme
+  document.querySelector('[data-theme-toggle]')?.setAttribute('aria-label', `Switch to ${nextTheme === 'dark' ? 'light' : 'dark'} mode`)
+  const themeIcon = document.querySelector('[data-theme-icon]')
+  if (themeIcon) themeIcon.innerHTML = nextTheme === 'dark' ? sunIcon : moonIcon
+
+  try {
+    localStorage.setItem('theme', nextTheme)
+  } catch {
+    // Theme persistence is optional when storage is unavailable.
+  }
+}
+
+const siteHeader = (active = 'projects') => `
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="khde home">khde<span aria-hidden="true">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#/projects" ${active === 'projects' ? 'aria-current="page"' : ''}>Projects</a>
+      <a href="#/about" ${active === 'about' ? 'aria-current="page"' : ''}>About</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+        <span data-theme-icon>${document.documentElement.dataset.theme === 'light' ? moonIcon : sunIcon}</span>
+      </button>
+    </nav>
+  </header>`
+
 const projectLinks = (links = {}) => {
   const items = [
-    ['live', 'Live'],
-    ['github', 'Source'],
+    ['github', 'Source code'],
+    ['live', 'Visit'],
     ['download', 'Download'],
   ]
 
@@ -19,72 +64,91 @@ const projectLinks = (links = {}) => {
     .filter(([key]) => links[key])
     .map(
       ([key, label]) =>
-        `<a class="text-link" href="${escapeHtml(links[key])}" target="_blank" rel="noreferrer">${label}</a>`,
+        `<a class="text-link" href="${escapeHtml(links[key])}" target="_blank" rel="noreferrer">${label}<span aria-hidden="true"> ↗</span></a>`,
     )
     .join('')}</div>`
 }
 
+const projectPreview = (project) => {
+  if (project.image) {
+    return `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy">`
+  }
+
+  return `
+    <div class="preview-placeholder" aria-hidden="true">
+      <span class="preview-orbit preview-orbit--one"></span>
+      <span class="preview-orbit preview-orbit--two"></span>
+      <span class="preview-panel preview-panel--back"></span>
+      <span class="preview-panel preview-panel--front"><i></i><i></i><i></i></span>
+    </div>`
+}
+
 const projectCard = (project) => `
   <article class="project-card">
-    <div class="project-copy">
-      <h3><a href="#/projects/${escapeHtml(project.slug)}">${escapeHtml(project.title)}</a></h3>
+     <div class="project-copy">
+       <h2><a href="#/projects/${escapeHtml(project.slug)}">${escapeHtml(project.title)}</a></h2>
       <p>${escapeHtml(project.summary)}</p>
       <ul class="tag-list" aria-label="Technologies">
         ${project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}
       </ul>
-      ${projectLinks(project.links)}
+      <div class="project-actions">
+        <a class="project-detail-link" href="#/projects/${escapeHtml(project.slug)}">Project details <span aria-hidden="true">→</span></a>
+        ${projectLinks(project.links)}
+      </div>
     </div>
-  </article>
-`
+  </article>`
 
 const homePage = () => `
-  <main id="content" class="landing">
-    <a class="landing-link" href="#/projects">Projects</a>
-  </main>
-`
-
-const pageNavigation = (backHref, backLabel) => `
-  <nav class="page-nav" aria-label="Page navigation">
-    <a href="${backHref}">${backLabel}</a>
-    <a class="github-link" href="https://github.com/khde" target="_blank" rel="noreferrer" aria-label="Open khde's GitHub profile">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.57-.3-5.28-1.29-5.28-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.07.79 2.16v3.23c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/>
-      </svg>
-      <span>/khde</span>
-    </a>
-  </nav>
-`
+  ${siteHeader('home')}
+  <main id="content" class="landing-page">
+    <section class="landing-content">
+       <h1>khde<span aria-hidden="true">.</span></h1>
+      <nav class="landing-nav" aria-label="Site sections">
+        <a href="#/projects">
+          <span>Projects</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#/about">
+          <span>About</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </section>
+  </main>`
 
 const projectsPage = () => `
+  ${siteHeader('projects')}
   <main id="content" class="container projects-page">
-    ${pageNavigation('#/', 'Home')}
-
-    <section class="hero hero--simple">
+    <section class="hero">
       <h1>Projects</h1>
     </section>
 
-    <section class="project-grid" aria-label="Projects">
+    <section class="project-grid" aria-label="Selected projects">
       ${projects.map((project) => projectCard(project)).join('')}
     </section>
-  </main>
-`
+  </main>`
 
 const detailPage = (project) => `
+  ${siteHeader('projects')}
   <main id="content" class="container page-main">
-    ${pageNavigation('#/projects', 'Projects')}
+    <a class="back-link" href="#/projects">← All projects</a>
 
     <article class="project-detail">
       <header class="detail-header">
         <div>
-          <h1>${escapeHtml(project.title)}</h1>
-          <p class="detail-summary">${escapeHtml(project.summary)}</p>
-        </div>
-        ${projectLinks(project.links)}
-      </header>
+           <h1>${escapeHtml(project.title)}</h1>
+           <p class="detail-summary">${escapeHtml(project.summary)}</p>
+           <div class="detail-actions">${projectLinks(project.links)}</div>
+         </div>
+       </header>
 
       <div class="detail-content">
         <div class="detail-story">
-          ${project.description.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+          <p>${escapeHtml(project.description)}</p>
+          <h2>Highlights</h2>
+          <ul class="highlight-list">
+            ${project.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join('')}
+          </ul>
         </div>
         <aside>
           <p class="eyebrow">Technologies</p>
@@ -93,58 +157,85 @@ const detailPage = (project) => `
           </ul>
         </aside>
       </div>
-    </article>
-  </main>
-`
+      </article>
+  </main>`
+
+const aboutPage = () => `
+  ${siteHeader('about')}
+  <main id="content" class="container about-page">
+    <section class="about-copy">
+      <h1>My personal website.</h1>
+      <p><a class="about-link" href="https://github.com/khde" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></p>
+    </section>
+  </main>`
 
 const notFoundPage = () => `
+  ${siteHeader('projects')}
   <main id="content" class="container page-main not-found">
     <p class="eyebrow">404</p>
     <h1>Page not found.</h1>
-    <p class="detail-summary">The requested page does not exist.</p>
-    <a class="button" href="#/">Start</a>
-  </main>
-`
+    <p>The requested page does not exist.</p>
+    <a class="button" href="#/">Back to start</a>
+  </main>`
 
 const projects = [
   {
-    slug: 'jenga',
-    title: 'Jenga',
-    summary: 'Open-source project management and issue tracking with an integrated AI assistant.',
-    description: [
-      'Jenga is a project management and issue tracking tool with an integrated AI agent for support and task automation.',
-      'The repository contains the Java backend and TypeScript frontend.',
+    slug: 'sensory-guard',
+    title: 'Sensory Guard',
+     summary: 'An offline desktop application for real-time screen-content detection and configurable on-screen masking.',
+    description: 'Sensory Guard captures the screen, runs an on-device ONNX model, and covers detected regions without sending frames to a server. The interface provides category selection, sensitivity controls, processing-rate controls, and solid, blur, or pixelation masking.',
+    highlights: [
+      'Real-time screen capture and detection',
+      'Offline ONNX inference with CPU and Windows DirectML support',
+      'Solid, blur, and pixelation masking modes',
+      'Qt interface with adjustable detection controls',
     ],
-    tags: ['Java', 'TypeScript'],
+    tags: ['C++', 'Qt', 'OpenCV', 'ONNX Runtime'],
+    theme: 'green',
+    image: null,
+    imageAlt: 'Sensory Guard application interface',
     links: {
-      github: 'https://github.com/Jenga-PMS/Jenga',
+      github: 'https://github.com/khde/sensory-guard',
+      download: 'https://github.com/khde/sensory-guard/releases/latest',
     },
   },
   {
     slug: 'routine-impulse',
     title: 'Routine Impulse',
-    summary: 'A habit and task tracking app for building routines through simple daily actions.',
-    description: [
-      'Routine Impulse is a habit and task tracking application designed around small daily actions and repeatable routines.',
-      'It uses a Quarkus backend and React frontend, with Docker configuration for running the complete application.',
+     summary: 'A habit and task tracker organized around small daily actions and repeatable routines.',
+    description: 'Routine Impulse combines a React frontend with a Quarkus backend for managing habits, tasks, and routine progress. The repository includes Docker-based setup and a development workflow for running the frontend and backend independently.',
+    highlights: [
+      'Habit and task tracking built around daily routines',
+      'React frontend and Quarkus backend',
+      'Environment-based JWT and database configuration',
+      'Containerized setup with Docker Compose',
     ],
     tags: ['Java', 'Quarkus', 'React', 'Docker'],
+    theme: 'violet',
+    image: null,
+    imageAlt: 'Routine Impulse routines dashboard',
     links: {
+      live: 'https://routine-impulse.khdevl.de',
       github: 'https://github.com/khde/routine-impulse',
     },
   },
   {
-    slug: 'sensory-guard',
-    title: 'Sensory Guard',
-    summary: 'An offline desktop app that detects and censors sensitive screen content in real time.',
-    description: [
-      'Sensory Guard uses an on-device machine learning model to detect sensitive content from a live screen capture and cover matching regions.',
-      'The C++ desktop application uses Qt, OpenCV, and ONNX Runtime, with CPU inference and DirectML support on Windows.',
+    slug: 'jenga',
+    title: 'Jenga',
+     summary: 'Open-source project management and issue tracking with an integrated AI assistant.',
+    description: 'Jenga is a free project-management and issue-tracking platform. It combines a Java backend, TypeScript frontend, and an AI assistant intended to support users and automate selected project tasks.',
+    highlights: [
+      'Project management and issue tracking',
+      'Integrated AI assistant for support and task automation',
+      'Java backend and TypeScript frontend',
+      'Open-source, multi-contributor architecture',
     ],
-    tags: ['C++', 'Qt', 'OpenCV', 'ONNX Runtime'],
+    tags: ['Java', 'TypeScript', 'Docker'],
+    theme: 'blue',
+    image: null,
+    imageAlt: 'Jenga project management interface',
     links: {
-      github: 'https://github.com/khde/sensory-guard',
-      download: 'https://github.com/khde/sensory-guard/releases/latest',
+      github: 'https://github.com/Jenga-PMS/Jenga',
     },
   },
 ]
@@ -157,21 +248,32 @@ function render() {
     document.title = 'khde'
   } else if (route === '/projects') {
     app.innerHTML = projectsPage()
-    document.title = 'Projects'
+    document.title = 'Projects — khde'
+  } else if (route === '/about') {
+    app.innerHTML = aboutPage()
+    document.title = 'About — khde'
   } else if (route.startsWith('/projects/')) {
     const slug = route.split('/')[2]
     const project = projects.find((item) => item.slug === slug)
     app.innerHTML = project ? detailPage(project) : notFoundPage()
-    document.title = project ? project.title : 'Page not found'
+    document.title = project ? `${project.title} — khde` : 'Page not found — khde'
   } else {
     app.innerHTML = notFoundPage()
-    document.title = 'Page not found'
+    document.title = 'Page not found — khde'
   }
 
+  applyTheme(document.documentElement.dataset.theme || getStoredTheme() || 'dark')
   window.scrollTo({ top: 0, behavior: 'auto' })
 }
 
+app.addEventListener('click', (event) => {
+  if (event.target.closest('[data-theme-toggle]')) {
+    applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light')
+  }
+})
+
 window.addEventListener('hashchange', render)
+applyTheme(getStoredTheme() || 'dark')
 render()
 
 document.querySelector('.skip-link').addEventListener('click', (event) => {

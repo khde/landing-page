@@ -3,9 +3,16 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#090b0f">
-    <meta name="description" content="A collection of software projects.">
-    <title>Projects</title>
+    <meta name="theme-color" content="#0b101a">
+    <meta name="description" content="Selected full-stack and desktop software projects by khde.">
+    <title>Selected Projects — khde</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
     <link rel="stylesheet" href="src/style.css">
     <script src="src/script.js" defer></script>
   </head>
