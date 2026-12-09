@@ -150,8 +150,16 @@ const aboutPage = () => `
   ${siteHeader('about')}
   <main id="content" class="container about-page">
     <section class="about-copy">
-      <h1>My personal website.</h1>
-      <p><a class="about-link" href="https://github.com/khde" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></p>
+      <h1>About</h1>
+      <p>A personal space for things I make and share.</p>
+      <p>
+        <a class="about-link" href="https://github.com/khde" target="_blank" rel="noreferrer">
+          <svg class="github-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.93 10.93 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.07.79 2.16v3.22c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </p>
     </section>
   </main>`
 
