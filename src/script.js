@@ -64,7 +64,7 @@ const projectLinks = (links = {}) => {
     .filter(([key]) => links[key])
     .map(
       ([key, label]) =>
-        `<a class="text-link" href="${escapeHtml(links[key])}" target="_blank" rel="noreferrer">${label}<span aria-hidden="true"> ↗</span></a>`,
+        `<a class="text-link" href="${escapeHtml(links[key])}" target="_blank" rel="noreferrer">${label}</a>`,
     )
     .join('')}</div>`
 }
@@ -78,7 +78,7 @@ const projectCard = (project) => `
         ${project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}
       </ul>
       <div class="project-actions">
-        <a class="project-detail-link" href="#/projects/${escapeHtml(project.slug)}">Project details <span aria-hidden="true">→</span></a>
+        <a class="project-detail-link" href="#/projects/${escapeHtml(project.slug)}">Project details</a>
         ${projectLinks(project.links)}
       </div>
     </div>
@@ -92,11 +92,9 @@ const homePage = () => `
       <nav class="landing-nav" aria-label="Site sections">
         <a href="#/projects">
           <span>Projects</span>
-          <span aria-hidden="true">→</span>
         </a>
         <a href="#/about">
           <span>About</span>
-          <span aria-hidden="true">→</span>
         </a>
       </nav>
     </section>
@@ -117,7 +115,7 @@ const projectsPage = () => `
 const detailPage = (project) => `
   ${siteHeader('projects')}
   <main id="content" class="container page-main">
-    <a class="back-link" href="#/projects">← All projects</a>
+    <a class="back-link" href="#/projects">All projects</a>
 
     <article class="project-detail">
       <header class="detail-header">
